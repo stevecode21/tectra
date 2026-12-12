@@ -1,0 +1,93 @@
+/* Los filtros y la cola de trabajo comparten la misma tabla pública. */
+main:has(.data-office){padding-top:32px}
+.data-office h1{font-size:clamp(25px,2.2vw,32px)}
+.data-office #scope{font-size:13px;margin-top:6px}
+#workspace-actions,#current-org{display:flex;align-items:center;gap:12px}
+.entity-choice{position:relative;min-width:0}
+.entity-choice select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.entity-choice:focus-within{outline:2px solid var(--ink);outline-offset:3px;border-radius:24px}
+#current-org{padding:5px 12px 5px 7px;min-height:42px;border:1px solid #ccc;border-radius:24px;gap:7px;font-size:14px}
+#current-org b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:510}
+#current-org svg{width:16px}
+#current-org .org-logo{height:30px;width:30px;border:0;padding:3px;border-radius:50%}
+#current-org .org-logo.dtsc{width:54px;border-radius:15px}
+#workspace-actions .entity-choice:hover #current-org{background:#eee}
+.data-office .tools{margin-top:25px;align-items:center}
+.data-office #views{gap:26px}
+.data-office #views button{padding:15px 0;font-size:15px}
+.data-office #views button[aria-pressed=true]{font-weight:570}
+.data-office #views button:hover,.data-office #selection button:hover{color:var(--ink)}
+.data-office #stages{margin-top:-1px}
+.data-office #stages button{padding:18px 0 20px;gap:5px}
+.data-office #stages span{display:flex;align-items:baseline;gap:8px}
+.data-office #stages button small{font-weight:500}
+.data-office #stages strong{font-size:clamp(22px,1.9vw,29px);letter-spacing:-.034em}
+.data-office #stages button[aria-pressed=true] strong{font-weight:570}
+.data-office #stages button::after{height:1px}
+.data-office #selection{justify-content:flex-start;gap:15px;min-height:46px;padding:2px 0;font-size:13px;flex-wrap:wrap}
+.data-office #selection button{min-height:37px;gap:5px}
+.data-office #selection [data-network]{margin-right:auto}
+.data-office #selection [data-network] svg{transition:transform .2s}
+.data-office #selection [aria-expanded=true] svg{transform:rotate(90deg)}
+.data-office #selection [data-all]{color:var(--ink)}
+.data-office .network{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.data-office table{margin-top:4px}
+.data-office th:first-child{width:36%}
+.data-office th:nth-child(2){width:16%}
+.data-office th:nth-child(4){width:14%}
+.data-office td{padding-block:12px}
+.data-office tr:focus-within{background:#eee}
+.data-office .data-file{display:inline-flex;gap:6px;min-height:36px;font-size:13px;color:var(--soft)}
+.data-office .data-file svg{width:15px;height:15px}
+.data-office .data-file[data-record]{color:var(--tone,var(--ink))}
+.data-office .data-file:hover{color:var(--ink)}
+.data-office .data-file:hover{text-decoration:underline;text-underline-offset:3px}
+.data-office td .data-signal{display:flex;gap:6px;align-items:center;color:var(--warn);font-weight:545;margin-top:6px}
+.data-signal svg{width:14px;height:14px}
+.data-office td .data-mobile{display:none}
+.data-bill{border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--soft)}
+.data-bill strong{display:block;font-size:30px;letter-spacing:-.03em;color:var(--ink);font-weight:535}
+.data-bill dl{margin-top:12px;gap:7px 10px}
+.data-bill dd{color:var(--ink)}
+.data-evidence{margin:10px 0 16px;font-size:14px}
+#case-actions{margin:18px 0 24px}
+@media(min-width:761px) and (max-width:1040px){
+  .data-office #views{gap:14px}
+  .data-office .query input{width:160px}
+  .data-office th:nth-child(2){width:18%}
+  .data-office th:first-child{width:32%}
+  .data-office th:last-child{width:22%}
+  .data-office #stages span{font-size:13px}
+  #workspace-actions{gap:7px}
+  #workspace-actions .solid{padding-inline:12px}
+}
+@media(max-width:760px){
+  main:has(.data-office){padding-top:20px}
+  .data-office .titleline{display:block}
+  .data-office #scope{font-size:12px}
+  #workspace-actions{margin-top:16px;gap:8px;justify-content:space-between}
+  #workspace-actions button,#current-org{font-size:13px}
+  #workspace-actions button{padding-inline:12px;gap:5px}
+  #workspace-actions button svg{width:16px}
+  #current-org{font-size:13px;padding-right:8px;gap:5px}
+  .data-office .tools{margin-top:14px;gap:4px 9px}
+  .data-office #views{gap:7px;order:1;scroll-margin-top:64px}
+  .data-office #views button{font-size:14px;padding-block:13px}
+  .data-office #stages{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .data-office #stages button{padding:13px 0;align-content:space-between}
+  .data-office #stages span{display:block;font-size:12px}
+  .data-office #stages small{font-size:12px;white-space:nowrap}
+  .data-office #stages small::before{content:'('}
+  .data-office #stages small::after{content:')'}
+  .data-office #stages strong{font-size:clamp(10.5px,3.05vw,19px);letter-spacing:-.04em}
+  .data-office #selection{gap:0 10px;font-size:12px}
+  .data-office th:first-child{width:61%}
+  .data-office th:last-child{width:39%}
+  .data-office td .data-mobile{display:block}
+  .data-office td .data-signal{font-size:12px}
+}
+@media(max-width:380px){
+  #workspace-actions{flex-wrap:wrap;justify-content:flex-start}
+  #current-org .org-logo,#workspace-actions button svg{display:none}
+  #current-org{padding-left:10px}
+}

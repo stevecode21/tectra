@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.tmp/
+.DS_Store
+
+.env
+.env.*
+!.env.example
+
+.vercel/
+.tectra/
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.key
+Acceso.md

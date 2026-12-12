@@ -1,0 +1,34 @@
+/* Las señales conservan su significado en el mapa oscuro y en las tablas claras.
+   Solo se aplican a estados respaldados por los datos o por una operación. */
+:root {
+  --good: #076445;
+  --good-bg: #dbf5e8;
+  --warn: #804700;
+  --warn-bg: #fff0cb;
+  --bad: #a51f32;
+  --bad-bg: #ffe3e3;
+}
+.terrain, #header, .balance, .solution {
+  --good: #61e6ac;
+  --good-bg: #103328;
+  --warn: #ffca62;
+  --warn-bg: #382b14;
+  --bad: #ff918b;
+  --bad-bg: #421e23;
+}
+[data-tone="good"]{--tone:var(--good);--tone-bg:var(--good-bg)}
+[data-tone="warn"]{--tone:var(--warn);--tone-bg:var(--warn-bg)}
+[data-tone="bad"]{--tone:var(--bad);--tone-bg:var(--bad-bg)}
+
+body .notice[data-tone]{background:var(--tone-bg);color:var(--tone)}
+body .notice[data-tone] svg{color:currentColor}
+body .notice[data-tone] b{color:inherit}
+body .tone[data-tone]{color:var(--tone)}
+.status-tag[data-tone]{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;
+  line-height:1.35;font-size:12px;font-weight:540;color:var(--tone);background:var(--tone-bg)
+}
+.status-tag svg{flex:none;width:14px;height:14px}
+@media(forced-colors:active){
+  .status-tag[data-tone],.notice[data-tone]{outline:1px solid CanvasText}
+}

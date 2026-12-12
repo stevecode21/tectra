@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <link rel="icon" href="/tectra.svg">
+  <link rel="stylesheet" href="./signals.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Tectra · Manizales 3D</title>
+</head>
+<body class="terrain">
+  <header id="header"></header>
+  <main>
+    <canvas tabindex="0" id="map" aria-label="Manizales en 3D. Usa las flechas para desplazarte y más o menos para acercar o alejar."></canvas>
+    <div id="markers"></div>
+    <div id="loading" role="status"><img src="/tectra.svg" alt="">Preparando Manizales en 3D…</div>
+    <div id="place">
+      <button class="location" data-do="places" aria-expanded="false" aria-controls="options" aria-label="Manizales, Caldas. Elegir ubicación">Manizales<i data-icon="down"></i></button>
+      <div class="event">Caldas · Sismo del 10 ago 2026</div>
+      <div id="options" class="glass" hidden></div>
+    </div>
+    <section id="tools" aria-label="Controles de cámara">
+      <div class="glass">
+        <button data-do="north" title="Orientar al norte" aria-label="Orientar al norte"><svg id="north" width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M12 0 5 19 12 15Z"/><path fill="#999" d="M12 0 19 19 12 15Z"/></svg></button>
+        <button data-do="center" title="Restaurar vista" aria-label="Restaurar vista"><i data-icon="center"></i></button>
+        <button data-do="tilt" title="Alternar vista cenital y perspectiva" aria-label="Alternar vista cenital y perspectiva"><i data-icon="box"></i></button>
+      </div>
+      <div class="glass">
+        <button data-do="plus" title="Acercar" aria-label="Acercar"><i data-icon="plus"></i></button>
+        <button data-do="minus" title="Alejar" aria-label="Alejar"><i data-icon="minus"></i></button>
+      </div>
+      <div class="glass spin">
+        <button data-do="left" aria-label="Girar a la izquierda" title="Girar a la izquierda"><i data-icon="left"></i></button>
+        <button data-do="right" aria-label="Girar a la derecha" title="Girar a la derecha"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <div id="damage-key" class="glass" hidden>
+      <span class="seen">Daño observado</span><span class="maybe">Daño posible</span>
+    </div>
+    <div id="switch" class="glass" role="group" aria-label="Capa del mapa">
+      <button class="active" data-do="home"><i data-icon="wallet"></i>Intervenciones</button>
+      <button data-do="damage"><i data-icon="satellite"></i>Daños satelitales</button>
+    </div>
+    <div class="measure"><span id="scale"></span><span id="coord"></span></div>
+    <div class="credits"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button data-do="info">Créditos</button></div>
+    <figure id="decision-figure" class="glass" hidden></figure>
+    <aside class="glass" id="panel" aria-label="Control del gasto"></aside>
+    <button id="restore" data-do="expand" aria-controls="panel"><span>Ver gasto</span><i data-icon="panel"></i></button>
+    <input hidden type="file" id="file">
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

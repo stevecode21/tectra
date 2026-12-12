@@ -1,0 +1,258 @@
+{
+  "name": "SECOP II · Contratos electrónicos",
+  "source": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+  "attribution": "Agencia Nacional de Contratación Pública · Colombia Compra Eficiente, SECOP II. Extracto con clasificación, selección de campos y referencias territoriales de Tectra.",
+  "license": "Creative Commons Attribution | Share Alike 4.0 International",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+  "sourceUpdated": "2026-12-11T22:54:26.000Z",
+  "from": "2026-08-10",
+  "through": "2026-12-12",
+  "currency": "COP",
+  "sourceQuery": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=nombre_entidad%2Cciudad%2Cdepartamento%2Cproceso_de_compra%2Ctipo_de_contrato%2Cid_contrato%2Creferencia_del_contrato%2Cestado_contrato%2Cdescripcion_del_proceso%2Cobjeto_del_contrato%2Cmodalidad_de_contratacion%2Cfecha_de_firma%2Cfecha_de_inicio_del_contrato%2Cfecha_de_fin_del_contrato%2Ctipodocproveedor%2Cproveedor_adjudicado%2Cvalor_del_contrato%2Cvalor_facturado%2Cvalor_pagado%2Curlproceso%2Cultima_actualizacion&%24where=fecha_de_firma+%3E%3D+%272026-08-10T00%3A00%3A00%27+AND+fecha_de_firma+%3C+%272026-12-13T00%3A00%3A00%27+AND+ciudad%3D%27Manizales%27+AND+%28upper%28objeto_del_contrato%29+like+%27%25SISMO%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25SISMO%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25S%C3%8DSM%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25S%C3%8DSM%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25SISMIC%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25SISMIC%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25TERREMOTO%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25TERREMOTO%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25TEL%C3%9AR%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25TEL%C3%9AR%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25TELUR%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25TELUR%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25CALAMIDAD%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25CALAMIDAD%25%27+OR+upper%28objeto_del_contrato%29+like+%27%25EMERGENCIA%25%27+OR+upper%28descripcion_del_proceso%29+like+%27%25EMERGENCIA%25%27%29&%24limit=2000&%24order=fecha_de_firma%2Cid_contrato",
+  "fields": {
+    "contracted": "valor_del_contrato",
+    "billed": "valor_facturado",
+    "paid": "valor_pagado"
+  },
+  "scope": "Contratos con cuantía positiva del Municipio de Manizales, INFI-Manizales y obras de la DTSC expresamente localizadas en la ciudad. El objeto indica el sismo o la calamidad del 10 de agosto. Es una selección de SECOP II, no representa el gasto total ni el presupuesto de la emergencia.",
+  "dateContext": "https://impuestos.manizales.gov.co/Documentos/Decreto_0316_del_25_de_septiembre_de_2026-20261001151936.139.pdf#page=5",
+  "notes": [
+    "El campo ciudad identifica la sede de la entidad, no el lugar del gasto. Los puntos corresponden a menciones del objeto, sin distribución por sede del valor común.",
+    "Clasificaciones y títulos interpretados del objeto. El importe pagado corresponde a lo reportado en SECOP II. El cero publicado no demuestra ausencia de desembolsos. Los valores no informados se conservan nulos.",
+    "Se omiten nombres de particulares. No se incluyen transferencias entre entidades del recorte ni acuerdos sin cuantía. Las agrupaciones por rubro son editoriales."
+  ],
+  "candidates": 113,
+  "count": 83,
+  "totals": {
+    "contracted": {
+      "sum": 15015117165,
+      "reported": 83,
+      "positive": 83
+    },
+    "billed": {
+      "sum": 337908290,
+      "reported": 83,
+      "positive": 25
+    },
+    "paid": {
+      "sum": 163008290,
+      "reported": 83,
+      "positive": 13
+    }
+  },
+  "excluded": [
+    {
+      "id": "CO1.PCCNTR.9809009",
+      "ref": "2608131019",
+      "reason": "Misma referencia 2608131019. Registro terminado sin pagos publicados. Se conserva CO1.PCCNTR.9809806, modificado posteriormente.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10706783&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9817877",
+      "ref": "2608151023",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10718503&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9818706",
+      "ref": "2608151024",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10719115&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9819108",
+      "ref": "2608151025",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10719049&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9818528",
+      "ref": "2608151026",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10719414&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9831031",
+      "ref": "JU-1200-2-2-051 DE 2026",
+      "reason": "Terminal de transportes. El objeto menciona un evento sísmico sin fecha, insuficiente para vincularlo a este sismo.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10736605&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9830054",
+      "ref": "JU-1200-2-2-052 DE 2026",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10635158&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9829953",
+      "ref": "2608211041",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10563601&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9875752",
+      "ref": "150.25.4.0727",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10797922&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9859740",
+      "ref": "CONTRATO No. 62-2026",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10622582&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9886774",
+      "ref": "2609011074",
+      "reason": "Convenio interadministrativo entre dos entidades del recorte. Se excluye para evitar sumar transferencias y contratos derivados.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10813722&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9899723",
+      "ref": "2609021084",
+      "reason": "Convenio interadministrativo entre dos entidades del recorte. Se excluye para evitar sumar transferencias y contratos derivados.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10831248&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9934669",
+      "ref": "2609111104",
+      "reason": "Convenio interadministrativo entre dos entidades del recorte. Se excluye para evitar sumar transferencias y contratos derivados.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10880455&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9904172",
+      "ref": "034-2026",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10713608&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9959109",
+      "ref": "2609141107",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10896145&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9964898",
+      "ref": "26091711114",
+      "reason": "Importe contractual cero o ausente.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10922911&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9954113",
+      "ref": "CO1.PCCNTR.9954113",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10814338&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9976806",
+      "ref": "2609221126",
+      "reason": "El objeto indica un evento sísmico de magnitud 7,4 pero no identifica su fecha.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10938306&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9991303",
+      "ref": "CO1.PCCNTR.9991303",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10889692&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10001711",
+      "ref": "150.25.4.0744",
+      "reason": "Destino en San José, Caldas.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10971043&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.9837785",
+      "ref": "2608201040",
+      "reason": "Misma referencia 2608201040, objeto, proveedor e importe. Se conserva CO1.PCCNTR.9857841 con inicio y actualización posterior.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.10745292&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10075678",
+      "ref": "150.25.4.0758",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11068761&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10132612",
+      "ref": "150.25.4.0763",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11151699&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10144380",
+      "ref": "2611031185",
+      "reason": "Objeto sin vínculo explícito y fechado con la emergencia.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11165998&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10135298",
+      "ref": "2026-10-146",
+      "reason": "Importe contractual cero o ausente.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11155842&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10165415",
+      "ref": "INFI-179-2026",
+      "reason": "Destino en Belalcázar, Caldas.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11197355&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10165710",
+      "ref": "INFI-171-2026",
+      "reason": "Destino en Anserma, Caldas.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11197432&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10180018",
+      "ref": "150.25.4.0777",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11217635&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10160588",
+      "ref": "91-7-20236-26",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11100092&isFromPublicArea=True&isModal=true&asPopupView=true"
+    },
+    {
+      "id": "CO1.PCCNTR.10224053",
+      "ref": "JU-1200-2-2-069 DE 2026",
+      "reason": "Destino municipal no acreditado o ajeno al recorte de entidades.",
+      "url": "https://community.secop.gov.co/Public/Tendering/OpportunityDetail/Index?noticeUID=CO1.NTC.11215035&isFromPublicArea=True&isModal=true&asPopupView=true"
+    }
+  ],
+  "paymentSource": {
+    "source": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Plan-de-pagos/uymx-8p3j",
+    "repeatedRows": [
+      {
+        "contract": "CO1.PCCNTR.9994955",
+        "seq": "1",
+        "number": "593.314.020",
+        "amount": 593314020,
+        "total": 593314020,
+        "issued": "2026-11-25",
+        "received": null,
+        "paidOn": null,
+        "state": "Enviado Por Proveedor",
+        "cufe": "ee78bd953d8cc14d97a8e02d36a2d397e2eef2db71d47b592db72a921efd5d6e71bbe2f4a3693ea1fe0e24a8ec82298b"
+      },
+      {
+        "contract": "CO1.PCCNTR.9994955",
+        "seq": "1",
+        "number": "593.314.020",
+        "amount": 593314020,
+        "total": 593314020,
+        "issued": "2026-11-25",
+        "received": null,
+        "paidOn": null,
+        "state": "Enviado Por Proveedor",
+        "cufe": "ee78bd953d8cc14d97a8e02d36a2d397e2eef2db71d47b592db72a921efd5d6e71bbe2f4a3693ea1fe0e24a8ec82298b"
+      }
+    ],
+    "sourceUpdated": "2026-12-11T22:18:36.000Z",
+    "unique": 77,
+    "raw": 78,
+    "method": "Se cruza el ID del contrato con el plan de pagos. Una fila por ID de pago dentro del contrato. Las copias de los mismos campos no se suman. Las facturas enviadas no se contabilizan como pagos."
+  }
+}

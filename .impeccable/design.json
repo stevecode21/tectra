@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T18:21:58.110Z",
+  "title": "Tectra",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Lima",
+        "tonalRamp": [
+          "oklch(15% 0.1450 120.02)",
+          "oklch(26% 0.1450 120.02)",
+          "oklch(38% 0.1450 120.02)",
+          "oklch(49% 0.1450 120.02)",
+          "oklch(61% 0.1450 120.02)",
+          "oklch(72% 0.1450 120.02)",
+          "oklch(84% 0.1450 120.02)",
+          "oklch(95% 0.1450 120.02)"
+        ]
+      },
+      "ice": {
+        "role": "secondary",
+        "displayName": "Azul hielo",
+        "tonalRamp": [
+          "oklch(15% 0.0852 248.38)",
+          "oklch(26% 0.0852 248.38)",
+          "oklch(38% 0.0852 248.38)",
+          "oklch(49% 0.0852 248.38)",
+          "oklch(61% 0.0852 248.38)",
+          "oklch(72% 0.0852 248.38)",
+          "oklch(84% 0.0852 248.38)",
+          "oklch(95% 0.0852 248.38)"
+        ]
+      },
+      "possible": {
+        "role": "tertiary",
+        "displayName": "Ámbar",
+        "tonalRamp": [
+          "oklch(15% 0.1210 78.48)",
+          "oklch(26% 0.1210 78.48)",
+          "oklch(38% 0.1210 78.48)",
+          "oklch(49% 0.1210 78.48)",
+          "oklch(61% 0.1210 78.48)",
+          "oklch(72% 0.1210 78.48)",
+          "oklch(84% 0.1210 78.48)",
+          "oklch(95% 0.1210 78.48)"
+        ]
+      },
+      "observed": {
+        "role": "tertiary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "oklch(15% 0.1765 32.62)",
+          "oklch(26% 0.1765 32.62)",
+          "oklch(38% 0.1765 32.62)",
+          "oklch(49% 0.1765 32.62)",
+          "oklch(61% 0.1765 32.62)",
+          "oklch(72% 0.1765 32.62)",
+          "oklch(84% 0.1765 32.62)",
+          "oklch(95% 0.1765 32.62)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Blanco frío",
+        "tonalRamp": [
+          "oklch(15% 0.0042 236.50)",
+          "oklch(26% 0.0042 236.50)",
+          "oklch(38% 0.0042 236.50)",
+          "oklch(49% 0.0042 236.50)",
+          "oklch(61% 0.0042 236.50)",
+          "oklch(72% 0.0042 236.50)",
+          "oklch(84% 0.0042 236.50)",
+          "oklch(95% 0.0042 236.50)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Gris claro",
+        "tonalRamp": [
+          "oklch(15% 0.0173 250.88)",
+          "oklch(26% 0.0173 250.88)",
+          "oklch(38% 0.0173 250.88)",
+          "oklch(49% 0.0173 250.88)",
+          "oklch(61% 0.0173 250.88)",
+          "oklch(72% 0.0173 250.88)",
+          "oklch(84% 0.0173 250.88)",
+          "oklch(95% 0.0173 250.88)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "tonalRamp": [
+          "oklch(15% 0.0144 253.18)",
+          "oklch(26% 0.0144 253.18)",
+          "oklch(38% 0.0144 253.18)",
+          "oklch(49% 0.0144 253.18)",
+          "oklch(61% 0.0144 253.18)",
+          "oklch(72% 0.0144 253.18)",
+          "oklch(84% 0.0144 253.18)",
+          "oklch(95% 0.0144 253.18)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Fondo del panel",
+        "tonalRamp": [
+          "oklch(15% 0.0145 253.19 / 0.9)",
+          "oklch(26% 0.0145 253.19 / 0.9)",
+          "oklch(38% 0.0145 253.19 / 0.9)",
+          "oklch(49% 0.0145 253.19 / 0.9)",
+          "oklch(61% 0.0145 253.19 / 0.9)",
+          "oklch(72% 0.0145 253.19 / 0.9)",
+          "oklch(84% 0.0145 253.19 / 0.9)",
+          "oklch(95% 0.0145 253.19 / 0.9)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Cristal oscuro",
+        "tonalRamp": [
+          "oklch(15% 0.0146 253.21 / 0.88)",
+          "oklch(26% 0.0146 253.21 / 0.88)",
+          "oklch(38% 0.0146 253.21 / 0.88)",
+          "oklch(49% 0.0146 253.21 / 0.88)",
+          "oklch(61% 0.0146 253.21 / 0.88)",
+          "oklch(72% 0.0146 253.21 / 0.88)",
+          "oklch(84% 0.0146 253.21 / 0.88)",
+          "oklch(95% 0.0146 253.21 / 0.88)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Fondo de campo",
+        "tonalRamp": [
+          "oklch(15% 0.0190 248.57)",
+          "oklch(26% 0.0190 248.57)",
+          "oklch(38% 0.0190 248.57)",
+          "oklch(49% 0.0190 248.57)",
+          "oklch(61% 0.0190 248.57)",
+          "oklch(72% 0.0190 248.57)",
+          "oklch(84% 0.0190 248.57)",
+          "oklch(95% 0.0190 248.57)"
+        ]
+      },
+      "available": {
+        "role": "neutral",
+        "displayName": "Saldo disponible",
+        "tonalRamp": [
+          "oklch(15% 0.0195 254.04)",
+          "oklch(26% 0.0195 254.04)",
+          "oklch(38% 0.0195 254.04)",
+          "oklch(49% 0.0195 254.04)",
+          "oklch(61% 0.0195 254.04)",
+          "oklch(72% 0.0195 254.04)",
+          "oklch(84% 0.0195 254.04)",
+          "oklch(95% 0.0195 254.04)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Separador",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00 / 0.122)",
+          "oklch(26% 0.0000 0.00 / 0.122)",
+          "oklch(38% 0.0000 0.00 / 0.122)",
+          "oklch(49% 0.0000 0.00 / 0.122)",
+          "oklch(61% 0.0000 0.00 / 0.122)",
+          "oklch(72% 0.0000 0.00 / 0.122)",
+          "oklch(84% 0.0000 0.00 / 0.122)",
+          "oklch(95% 0.0000 0.00 / 0.122)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Texto sobre lima",
+        "tonalRamp": [
+          "oklch(15% 0.0304 131.44)",
+          "oklch(26% 0.0304 131.44)",
+          "oklch(38% 0.0304 131.44)",
+          "oklch(49% 0.0304 131.44)",
+          "oklch(61% 0.0304 131.44)",
+          "oklch(72% 0.0304 131.44)",
+          "oklch(84% 0.0304 131.44)",
+          "oklch(95% 0.0304 131.44)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Importe",
+        "purpose": "Total del presupuesto en COP."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Encabezado del panel de detalle."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Explicaciones y datos de las asignaciones."
+      },
+      "label": {
+        "displayName": "Texto auxiliar",
+        "purpose": "Moneda y ayudas de los formularios."
+      }
+    },
+    "shadows": [
+      {
+        "name": "marker",
+        "value": "0 4px 12px #070b1038",
+        "purpose": "Separar la etiqueta de los edificios."
+      },
+      {
+        "name": "toast",
+        "value": "0 4px 36px #06080b80",
+        "purpose": "Destacar el aviso temporal."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "180ms ease",
+        "purpose": "Cambio de fondo y texto de los botones."
+      },
+      {
+        "name": "camera-near",
+        "value": "320ms",
+        "purpose": "Ajuste local de la cámara."
+      },
+      {
+        "name": "camera-far",
+        "value": "820ms",
+        "purpose": "Desplazamiento entre zonas distantes."
+      },
+      {
+        "name": "camera-reduced",
+        "value": "0ms",
+        "purpose": "Cambio de cámara con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-height",
+        "value": "780px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "refersTo": "primary",
+      "description": "Iniciar una asignación.",
+      "html": "<button type=\"button\" class=\"ds-primary\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>Nueva asignación</button>",
+      "css": ".ds-primary{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--fg,#f6f9fb);border:none;padding:0;cursor:pointer;font-size:13px;font-weight:650;transition:background .18s,color .18s}.ds-primary:focus-visible{outline:2px solid var(--lime,#e1fc88);outline-offset:-2px}.ds-primary:disabled{opacity:.5;cursor:default}.ds-primary{width:100%;padding:12px;border-radius:10px;background:var(--lime,#e1fc88);color:#131b0c;font-weight:770}.ds-primary:hover{background:#edffb1}"
+    },
+    {
+      "name": "Acción secundaria",
+      "kind": "button",
+      "refersTo": "secondary",
+      "description": "Acceder al ajuste del presupuesto.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">Editar aportes y topes</button>",
+      "css": ".ds-secondary{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--fg,#f6f9fb);border:none;padding:0;cursor:pointer;font-size:13px;font-weight:650;transition:background .18s,color .18s}.ds-secondary:focus-visible{outline:2px solid var(--lime,#e1fc88);outline-offset:-2px}.ds-secondary:disabled{opacity:.5;cursor:default}.ds-secondary{width:100%;padding:12px;border-radius:10px;background:#ffffff0e;border:1px solid var(--line,#ffffff1f)}.ds-secondary:hover{background:#323b43}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Registrar el motivo del ajuste.",
+      "html": "<label class=\"ds-label\">Motivo del ajuste<input type=\"text\" class=\"ds-input\" placeholder=\"Ej. Nuevo aporte privado\" maxlength=\"200\" required></label>",
+      "css": ".ds-label{display:block;font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;background:rgba(15,20,26,.90);color:var(--fg,#f6f9fb);font-size:13px;font-weight:660;line-height:1.55;padding:14px 22px}.ds-input{display:block;box-sizing:border-box;font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg,#f6f9fb);font-size:13px;line-height:1.55;width:100%;margin-top:5px;padding:9px;background:#1c242c;border:1px solid #49515b;border-radius:8px;caret-color:var(--lime,#e1fc88)}.ds-input::placeholder{color:#a2afbb}.ds-input:focus{outline:1px solid var(--lime,#e1fc88)}"
+    },
+    {
+      "name": "Navegación principal",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "El subrayado identifica la sección actual.",
+      "html": "<nav aria-label=\"Explorar el gasto\" class=\"ds-nav\"><button type=\"button\" aria-current=\"page\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/></svg>Mapa 3D</button><button type=\"button\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/></svg>Asignaciones</button></nav>",
+      "css": ".ds-nav button{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--fg,#f6f9fb);border:none;padding:0;cursor:pointer;font-size:13px;font-weight:650;transition:background .18s,color .18s}.ds-nav button:focus-visible{outline:2px solid var(--lime,#e1fc88);outline-offset:-2px}.ds-nav button:disabled{opacity:.5;cursor:default}.ds-nav{display:flex;gap:clamp(18px,2.6vw,42px);height:68px;padding:0 24px;background:#0e131af2;border-bottom:1px solid var(--line,#ffffff1f)}.ds-nav button{position:relative;color:var(--soft,#b7c0ca)}.ds-nav button[aria-current],.ds-nav button:hover{color:var(--lime,#e1fc88)}.ds-nav button[aria-current]:after{content:\"\";position:absolute;inset:auto 0 -1px;height:2px;background:var(--lime,#e1fc88)}"
+    },
+    {
+      "name": "Marcador de gasto",
+      "kind": "chip",
+      "refersTo": "marker",
+      "description": "Monto asignado a una zona de la demo.",
+      "html": "<button type=\"button\" class=\"ds-marker\"><span class=\"ds-chip\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span>Plaza de Bolívar<b>$275 M</b></span></span><span class=\"ds-stem\"></span></button>",
+      "css": ".ds-marker{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--fg,#f6f9fb);border:none;padding:0;cursor:pointer;font-size:13px;font-weight:650;transition:background .18s,color .18s}.ds-marker:focus-visible{outline:2px solid var(--lime,#e1fc88);outline-offset:-2px}.ds-marker:disabled{opacity:.5;cursor:default}.ds-marker{flex-direction:column;gap:0}.ds-chip{display:flex;align-items:center;gap:9px;text-align:left;background:rgba(15,21,24,.92);backdrop-filter:blur(22px);border:1px solid #ccf88e61;border-radius:11px;padding:9px 12px;font-size:11px;line-height:1.4;font-weight:600;color:#e8ebef;box-shadow:0 4px 12px #070b1038}.ds-marker:hover .ds-chip,.ds-marker[aria-pressed=true] .ds-chip{background:#243124;border-color:var(--lime,#e1fc88)}.ds-chip svg,.ds-chip b{color:var(--lime,#e1fc88)}.ds-chip b{display:block;font-size:15px;font-weight:750}.ds-stem{position:relative;width:1px;height:40px;background:var(--lime,#e1fc88)}.ds-stem:after{content:\"\";position:absolute;bottom:-4px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--lime,#e1fc88);border:1px solid #495638;outline:4px solid #ecff983d}"
+    },
+    {
+      "name": "Selector de capas",
+      "kind": "custom",
+      "refersTo": "layers",
+      "description": "Alternar entre el gasto y las señales satelitales.",
+      "html": "<div class=\"ds-layers\"><button type=\"button\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/></svg>Gasto</button><button type=\"button\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5\"/><path d=\"M16.5 7.5 19 5\"/><path d=\"m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5\"/><path d=\"M9 21a6 6 0 0 0-6-6\"/><path d=\"M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z\"/></svg>Daños satelitales</button></div>",
+      "css": ".ds-layers button{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;color:var(--fg,#f6f9fb);border:none;padding:0;cursor:pointer;font-size:13px;font-weight:650;transition:background .18s,color .18s}.ds-layers button:focus-visible{outline:2px solid var(--lime,#e1fc88);outline-offset:-2px}.ds-layers button:disabled{opacity:.5;cursor:default}.ds-layers{display:inline-flex;gap:4px;padding:5px;background:rgba(14,19,25,.88);backdrop-filter:blur(22px);border:1px solid #eaf5ff22;border-radius:14px}.ds-layers button{color:#dde4ea;border-radius:10px;min-height:39px;padding:0 17px}.ds-layers button[aria-pressed=true]{background:var(--lime,#e1fc88);color:#111710}.ds-layers button:last-child[aria-pressed=true]{background:#ffbc87}"
+    },
+    {
+      "name": "Presupuesto total",
+      "kind": "card",
+      "refersTo": "balance",
+      "description": "Importes iniciales en pesos colombianos de la demo.",
+      "html": "<section class=\"ds-balance\"><h2>Presupuesto total</h2><div class=\"ds-amount\">$1.250.000.000 <small>COP</small></div><div class=\"ds-bar\" aria-hidden=\"true\"><span></span><span></span></div><div class=\"ds-figures\"><div><small>Pagado</small><b>$560 M</b></div><div><small>Reservado</small><b>$330 M</b></div><div><small>Disponible</small><b>$360 M</b></div></div></section>",
+      "css": ".ds-balance{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--fg,#f6f9fb);background:rgba(15,20,26,.90);backdrop-filter:blur(22px);border:1px solid #eaf5ff22;border-radius:14px;max-width:317px;padding:21px 22px}.ds-balance h2{font-size:16px;font-weight:670;letter-spacing:-.025em;margin:0}.ds-amount{font-size:clamp(25px,2.35vw,35px);letter-spacing:-.04em;font-weight:730;line-height:1.3;margin:4px 0 15px}.ds-balance small{color:var(--soft,#b7c0ca);letter-spacing:0;font-size:12px;font-weight:550}.ds-bar{height:9px;border-radius:3px;overflow:hidden;display:flex;gap:2px;background:#49515b}.ds-bar span{width:44.8%;background:var(--lime,#e1fc88)}.ds-bar span+span{width:26.4%;background:var(--ice,#9acbfb)}.ds-figures{display:flex;justify-content:space-between;gap:5px;margin-top:15px}.ds-figures small{display:block;font-size:11px}.ds-figures small:before{content:\"\";display:inline-block;background:var(--lime,#e1fc88);width:7px;height:7px;border-radius:50%;margin-right:5px}.ds-figures div:nth-child(2) small:before{background:var(--ice,#9acbfb)}.ds-figures div:last-child small:before{background:#717988}.ds-figures b{display:block;font-size:15px;margin-top:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Maqueta de grafito con luz lima",
+    "overview": "La luz destaca las zonas de Manizales con compras simuladas. Una línea une cada zona con su nombre y monto. La referencia de iluminación e interacción es Smart City OS de Riotters.\n\nEl mapa conserva el protagonismo al explorar el presupuesto. Los controles ocupan los bordes y el panel reúne cifras, soportes y acciones.",
+    "keyCharacteristics": [
+      "Relieve en perspectiva y edificios de tonos fríos.",
+      "Luz localizada sobre fachadas y cubiertas.",
+      "Importes alineados y estados con etiquetas."
+    ],
+    "rules": [],
+    "dos": [
+      "Sí Mantener visible el origen de las observaciones y aclarar que requieren verificación en terreno.",
+      "Sí Acompañar cada estado del presupuesto con su nombre e importe."
+    ],
+    "donts": [
+      "No Usar la intensidad de la luz como escala de dinero o gravedad del daño.",
+      "No Presentar las zonas de gasto simulado como direcciones exactas de contratos."
+    ]
+  }
+}

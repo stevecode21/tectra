@@ -1,0 +1,17 @@
+{
+  "municipio": {
+    "src": "/entidades/municipio.png",
+    "url": "https://manizales.gov.co/",
+    "source": "https://manizales.gov.co/wp-content/uploads/2021/10/alcaldia-escudo.png"
+  },
+  "infi": {
+    "src": "/entidades/infi.png",
+    "url": "https://infimanizales.com/",
+    "source": "https://infimanizales.com/wp-content/uploads/2021/12/Infi-Manizales-Logo-color.png"
+  },
+  "dtsc": {
+    "src": "/entidades/dtsc.png",
+    "url": "https://www.saluddecaldas.gov.co/",
+    "source": "https://www.saluddecaldas.gov.co/info/dtsc_se/media/bloqueheader4406.png"
+  }
+}

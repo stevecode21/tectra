@@ -1,0 +1,62 @@
+{
+  "origin": "Playground de TypeSafe · respuesta transcrita desde la pestaña JSON",
+  "date": "2026-12-12",
+  "sample": [
+    "CO1.PCCNTR.9838100",
+    "CO1.PCCNTR.9869727",
+    "CO1.PCCNTR.9994955",
+    "CO1.PCCNTR.9868223"
+  ],
+  "request": {
+    "model": "jev-preview",
+    "state": "A. EJECUCIÓN POR MONTO AGOTABLE DE LAS OBRAS NECESARIAS PARA CONJURAR LA SITUACIÓN DE CALAMIDAD PÚBLICA; INCLUYENDO DEMOLICIÓN CONTROLADA Y ESPECIALIZADA DE EDIFICACIONES MAYORES CLASIFICADAS COMO INSEGURAS O EN RIESGO INMINENTE DE COLAPSO COMO CONSECUENCIA DEL EVENTO SÍSMICO OCURRIDO EL 10 DE AGOSTO DE 2026; INCLUIDOS EL APUNTALAMIENTO Y ESTABILIZACIÓN PROVISIONAL DE LA ESTRUCTURA Y EL CARGUE; TRANSPORTE Y DISPOSICIÓN FINAL DE LOS RESIDUOS DE CONSTRUCCIÓN Y DEMOLICIÓN (RCD) EN SITIOS AUTORIZADOS\n\nB. RECOLECCIÓN; CARGUE; TRANSPORTE Y DISPOSICIÓN FINAL EN SITIO AUTORIZADO DE ESCOMBROS Y RCD CON OCASIÓN A LA CALAMIDAD PUBLICA OCURRIDA EL 10 DE AGOSTO DE 2026 EN LA CIUDAD DE MANIZALES\n\nC. RECOLECCIÓN; CARGUE; TRANSPORTE Y DISPOSICIÓN FINAL EN SITIO AUTORIZADO DE ESCOMBROS Y RCD CON OCASIÓN A LA CALAMIDAD PUBLICA OCURRIDA EL 10 DE AGOSTO DE 2026 EN LA CIUDAD DE MANIZALES\n\nD. PRESTACIÓN DE SERVICIOS ESPECIALIZADOS PARA EL DESMONTE CONTROLADO; DESCENSO; EMBALAJE Y ENTREGA EN CUSTODIA DE LA ESTATUA DEL ÁNGEL DE LA TORRE SUR DE LA CATEDRAL BASÍLICA METROPOLITANA NUESTRA SEÑORA DEL ROSARIO; SOBRE LA CARRERA 23; Y DE LOS ELEMENTOS EN RIESGO DE DESPRENDIMIENTO DE LA CRUZ DE LA TORRE CENTRAL DE LA BASÍLICA MENOR INMACULADA CONCEPCIÓN; CON OCASIÓN DEL EVENTO SÍSMICO DEL 10 DE AGOSTO DE 2026 EN EL MUNICIPIO DE MANIZALES",
+    "questions": {
+      "A_C": {
+        "type": "noul",
+        "instructions": "¿Los objetos A y C incluyen ambos el cargue, transporte y disposición final de residuos de construcción y demolición, aunque tengan otros entregables? Evalúa solo los textos."
+      },
+      "B_C": {
+        "type": "noul",
+        "instructions": "¿Los objetos B y C incluyen ambos el cargue, transporte y disposición final de residuos de construcción y demolición, aunque tengan otros entregables? Evalúa solo los textos."
+      },
+      "D_C": {
+        "type": "noul",
+        "instructions": "¿Los objetos D y C incluyen ambos el cargue, transporte y disposición final de residuos de construcción y demolición, aunque tengan otros entregables? Evalúa solo los textos."
+      },
+      "mismo_lote": {
+        "type": "noul",
+        "instructions": "¿Los textos identifican explícitamente un mismo lote físico de residuos, con dirección de origen, fecha de retiro y cantidad, en dos contratos? La similitud del servicio no basta."
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "A_C": {
+        "type": "noul",
+        "noul": 0.96,
+        "stats": {}
+      },
+      "B_C": {
+        "type": "noul",
+        "noul": 0.89,
+        "stats": {}
+      },
+      "D_C": {
+        "type": "noul",
+        "noul": 0.07,
+        "stats": {}
+      },
+      "mismo_lote": {
+        "type": "noul",
+        "noul": 0.05,
+        "stats": {}
+      }
+    },
+    "usage": {
+      "input_tokens": 949,
+      "output_tokens": 74
+    },
+    "evaluation_time_ms": 16.630663000000002
+  }
+}

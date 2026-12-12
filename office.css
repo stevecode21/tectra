@@ -1,0 +1,124 @@
+#office{max-width:1060px;margin:auto}
+.signin{display:grid;grid-template-columns:1fr minmax(320px,400px);gap:11%;align-items:center;min-height:66vh}
+.invitation h1{font-size:3.3rem;max-width:13ch}
+.invitation p{font-size:1.14rem;margin:20px 0 32px;max-width:41ch}
+#login{display:grid;position:relative;gap:20px}
+#login h2{margin-bottom:6px}
+#login label,.picker{display:grid;font-weight:535;gap:6px;font-size:14px}
+#login input,.picker select{font-size:16px;font-weight:425;border:1px solid #bbb;background:white;border-radius:10px;height:46px;padding:0 12px;min-width:0;width:100%}
+#login .password{position:relative}
+#login input[type=password],#login .password input{padding-right:50px}
+.password button{position:absolute;right:3px;top:2px;width:42px;height:42px}
+.private-note,.privacy{font-size:13px;line-height:1.45;color:var(--soft)}
+.private-note{display:flex;gap:10px}
+#login .error:empty{display:none}
+#login .error{color:var(--bad);font-weight:530}
+#login .solid{height:46px}
+#office>.titleline{padding-bottom:22px;border-bottom:1px solid var(--line);gap:16px}
+#office .identity{margin:0;min-width:0;overflow-wrap:anywhere}
+.visibility{display:inline-flex;color:var(--soft);font-size:14px;align-items:center;gap:7px;white-space:nowrap}
+.visibility svg{width:15px}
+.inbox-title,.context{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:30px 0 20px}
+#drop,.reading{display:flex;flex-direction:column;align-items:center;text-align:center;padding:46px 20px}
+#drop{border:1px dashed #939393;border-radius:16px;background:#fff}
+#drop.drag{outline:2px solid #111;background:#eee}
+.upload{flex-direction:column;font-size:1.5rem;letter-spacing:-.03em;gap:10px;position:relative}
+.upload:hover{text-decoration:underline;text-underline-offset:5px}
+.upload svg,.reading svg:first-child{height:40px;width:40px;stroke-width:1.4}
+#drop p,.reading p{margin:12px 0 6px}
+#drop .actions{justify-content:center}
+#tray{margin:14px 0 28px}
+#tray .blank{text-align:center;border-top:1px solid var(--line);max-width:none}
+#office .tools{margin-top:34px}
+#office .actions{margin:24px 0 14px;flex-wrap:wrap}
+#drop .actions{margin-bottom:0}
+.reading h2{margin-top:24px;overflow-wrap:anywhere;max-width:100%}
+.reading button{margin-top:12px}
+.case{display:grid;grid-template-columns:26px minmax(0,1fr) 140px 155px 18px;gap:15px;border-top:1px solid var(--line);padding:18px 0;text-align:left;width:100%}
+.case:hover{background:#efefef}
+.case>svg:first-child{color:var(--tone)}
+.case .status-tag{max-width:100%}
+.case span:nth-child(3){text-align:right}
+.case span:nth-child(4){font-size:14px;font-weight:455}
+.case small,#office details small{display:block;margin-top:5px;overflow-wrap:anywhere}
+.examples{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px;gap:12px 22px}
+.sample{text-decoration:underline;text-underline-offset:4px;color:var(--soft);font-size:14px}
+.back{margin:24px 0}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;overflow-wrap:anywhere}
+.review-grid section{min-width:0}
+.review-grid section+section{border-left:1px solid var(--line);padding-left:11%}
+.review-grid h1{font-size:1.93rem}
+.review-grid h2{font-size:1.56rem}
+.review-grid h2+p,.filename{margin:10px 0 16px;font-size:14px}
+.review-grid .privacy{margin-top:14px}
+.review-grid a{font-size:14px}
+.review-grid dd{font-size:14px}
+.review-grid dl{margin:22px 0}
+.reference{margin-top:20px;border-bottom:1px solid var(--line)}
+.picker{margin-bottom:18px}
+.picker select{font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:380px;overflow:auto}
+@media(max-width:900px){
+  #office .tools{flex-wrap:wrap}
+  #office #views{width:100%}
+  #office .query{width:100%}
+  .signin{gap:7%}
+  .invitation h1{font-size:2.45rem}
+}
+@media(max-width:760px){
+  .signin,.review-grid{display:block}
+  .invitation h1{font-size:1.94rem;max-width:none}
+  .invitation p{font-size:15px;margin:10px 0 12px}
+  #login{border-top:1px solid var(--line);padding-top:24px;margin-top:24px;gap:15px}
+  .visibility{font-size:0;gap:0}
+  .visibility svg{width:20px;height:20px}
+  #office>.titleline{padding-bottom:14px}
+  .inbox-title{margin-top:20px}
+  .inbox-title .quiet{font-size:13px;padding:9px 11px}
+  .context{flex-wrap:wrap}
+  #drop{padding:28px 13px}
+  #office .actions{gap:10px}
+  #office .actions button{width:100%}
+  #office #views{overflow-x:auto;white-space:nowrap;gap:18px}
+  .review-grid section+section{border:0;padding:22px 0 0;border-top:1px solid var(--line);margin-top:20px}
+  .case{grid-template-columns:20px minmax(0,1fr) 18px;gap:8px}
+  .case span:nth-child(3),.case span:nth-child(4){grid-column:2;text-align:left}
+  .case svg:last-child{grid-column:3;grid-row:1}
+}
+
+
+#office .samples{border:0;padding:0;margin-top:16px;color:var(--soft);font-size:13px}
+#office .samples summary{font-weight:460;text-decoration:underline;text-underline-offset:4px}
+#office .samples .examples{margin-top:13px}
+#office .samples .sample{font-size:13px}
+#drop{padding-block:28px}
+.embedded main{padding:18px 0 32px;width:92%}
+.embedded #office>.titleline,.embedded #office footer,.embedded .inbox-title button{display:none}
+.embedded .inbox-title{margin-top:5px}
+.embedded .inbox-title h1{font-size:25px}
+.embedded .context{margin:14px 0;font-size:14px}
+.embedded #office .back{margin:0 0 24px}
+.embedded .review-grid{gap:5%}
+.embedded .review-grid section+section{padding-left:8%}
+.embedded .reading,.embedded #drop{padding-block:clamp(34px,8vh,80px)}
+.embedded .review-grid :is(h1,h2){font-size:24px}
+@media(max-width:760px){
+  .embedded .review-grid section+section{padding-left:0}
+  .embedded #office .actions{margin-block:15px}
+  .embedded .inbox-title h1{font-size:22px}
+  .embedded #drop{padding:24px 14px}
+}
+
+
+.inbox-title>div{display:flex;gap:10px;align-items:center}
+@media(max-width:760px){
+  .inbox-title>div:has(.solid) .quiet{font-size:0;gap:0;padding-inline:11px}
+  .inbox-title>.solid,.inbox-title .solid{font-size:13px;padding-inline:12px}
+}
+@media(max-width:380px){
+  .inbox-title{gap:8px;flex-wrap:wrap}
+}
+
+.local-info{margin:12vh auto;max-width:550px}
+.local-info h1{margin:16px 0}
+.local-info p{font-size:16px;line-height:1.55}

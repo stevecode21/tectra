@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tectra · La reconstrucción de Colombia, peso a peso</title>
+  <meta name="description" content="¿Dónde está la plata de la reconstrucción? Con Tectra puedes seguir el gasto público, verificar los pagos y detectar posibles cobros duplicados en la reconstrucción de Colombia.">
+  <meta name="theme-color" content="#dedede">
+  <link rel="icon" href="/tectra.svg">
+  <link rel="preload" as="image" href="/puentes.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./signals.css">
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+  <main>
+    <div class="journey" id="inicio">
+      <div class="stage" aria-hidden="true">
+        <div class="sunrise">
+          <div class="landscape playing" data-scene="puentes">
+            <img src="/puentes.webp" alt="" fetchpriority="high" width="1672" height="941">
+          </div>
+          <div class="landscape" data-scene="cable">
+            <img src="/cable-aereo.webp" alt="" width="1672" height="941">
+          </div>
+          <div class="landscape" data-scene="vivienda">
+            <img src="/vivienda.webp" alt="" width="1672" height="941" fetchpriority="low">
+          </div>
+          <div class="landscape" data-scene="catedral">
+            <img src="/manizales-cielo.webp" alt="" width="1672" height="941" fetchpriority="low">
+          </div>
+          <div class="landscape" data-scene="escuelas">
+            <img src="/escuelas.webp" alt="" width="1672" height="941" fetchpriority="low">
+          </div>
+        </div>
+        <canvas id="city"></canvas>
+        <div class="shade"></div>
+      </div>
+      <section class="hero container" aria-label="Presentación de Tectra">
+        <header>
+          <a class="brand" href="#inicio"><img src="/tectra.svg" alt=""><img src="/tectra-nombre.svg" alt="Tectra"></a>
+          <nav id="nav" aria-label="Secciones">
+            <a href="#solucion">Qué resuelve</a>
+            <a href="/datos.html">Datos</a>
+            <a href="/funcionarios.html?volver=mapa">Funcionarios</a>
+            <a href="#fuentes">Fuentes</a>
+          </nav>
+          <a class="open pill" href="/visor.html">Supervisa el gasto <i data-icon="go"></i></a>
+          <button class="menu circle" aria-controls="nav" aria-expanded="false" aria-label="Menú de navegación"><i data-icon="menu"></i><i data-icon="x"></i></button>
+        </header>
+        <div class="intro">
+          <h1>¿Dónde está la plata <br>de la reconstrucción?</h1>
+          <p id="lead">Reconstruir Colombia exige cuentas claras. Con Tectra puedes seguir el dinero de cada contrato y detectar posibles cobros duplicados antes del pago.</p>
+          <a class="pill primary" href="#cifras">Sigue el dinero <i data-icon="go"></i></a>
+        </div>
+        <div class="deck" role="group" aria-label="Escenas de la reconstrucción de Colombia">
+          <div class="scenes">
+            <button data-show="puentes" aria-pressed="true"><i data-icon="bridge"></i>Puentes</button>
+            <button data-show="cable" aria-pressed="false" aria-label="Transporte · Cable Aéreo de Manizales" title="Cable Aéreo de Manizales"><i data-icon="cable"></i>Transporte</button>
+            <button data-show="vivienda" aria-pressed="false"><i data-icon="house"></i>Vivienda</button>
+            <button data-show="catedral" aria-pressed="false" aria-label="Patrimonio · Catedral de Manizales y Nevado del Ruiz" title="Catedral de Manizales y Nevado del Ruiz"><i data-icon="church"></i>Patrimonio</button>
+            <button data-show="escuelas" aria-pressed="false"><i data-icon="school"></i>Escuelas</button>
+          </div>
+          <button class="pause circle" aria-label="Pausar animación" title="Pausar animación"><i data-icon="pause"></i><i data-icon="play"></i></button>
+        </div>
+      </section>
+      <section id="solucion" class="solution container" aria-labelledby="solution-title">
+        <div class="purpose">
+          <div class="kicker">Qué resuelve Tectra</div>
+          <h2 id="solution-title">¿Y si la alerta llegara antes del pago?</h2>
+          <p>En una emergencia, varias entidades pueden contratar el mismo servicio para el mismo lugar sin saberlo.</p>
+          <p>Tectra reúne contratos, facturas y pagos en un mapa. Así puedes identificar quién atiende cada zona y detectar cobros que conviene revisar antes de girar el dinero.</p>
+          <a class="pill" href="/visor.html?alertas">Revisa las alertas <i data-icon="go"></i></a>
+        </div>
+      </section>
+      <div class="overlay">
+        <div class="hotspots"></div>
+        <div class="orbit">
+          <button class="circle" data-turn="-1" aria-label="Girar a la izquierda"><i data-icon="left"></i></button>
+          <span>Piloto · Manizales</span>
+          <button class="circle" data-turn="1" aria-label="Girar a la derecha"><i data-icon="right"></i></button>
+        </div>
+        <div class="credit"><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+        <div class="status" role="status"></div>
+      </div>
+    </div>
+
+    <section class="balance container" id="cifras" aria-labelledby="money-title">
+      <div class="balance-copy">
+        <div class="kicker">Piloto de Manizales · SECOP II</div>
+        <h2 id="money-title">¿Cuánto se ha pagado?</h2>
+        <p>De la firma al giro, sigue las tres etapas de los mismos contratos. Selecciona una para ver cuántos llegaron hasta ahí.</p>
+        <div class="stages" role="group" aria-label="Etapas del gasto en pesos colombianos"></div>
+        <a class="pill" id="trace" href="/visor.html?pagos">Rastrea los pagos <i data-icon="go"></i></a>
+      </div>
+      <figure class="orbit-chart">
+        <canvas aria-hidden="true"></canvas>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span class="stage-count"></span>
+          <span class="stage-info"></span>
+        </figcaption>
+      </figure>
+      <p class="snapshot" id="cut"></p>
+    </section>
+
+    <section class="flows container" id="destinos" aria-labelledby="flows-title">
+      <div class="kicker">Destino de los recursos</div>
+      <h2 id="flows-title">¿Quién contrató y para qué?</h2>
+      <p>Elige una entidad o un rubro para seguir el dinero. El ancho de cada franja representa el valor contratado.</p>
+      <div class="flowchart">
+        <div class="entities" role="group" aria-label="Entidades contratantes"></div>
+        <svg class="ribbons" aria-hidden="true"></svg>
+        <div class="categories" role="group" aria-label="Rubros de los contratos"></div>
+      </div>
+      <div class="flow-info" aria-live="polite"></div>
+      <div class="flow-actions">
+        <button class="pill" id="review">Consulta los contratos <i data-icon="go"></i></button>
+        <a class="link" id="explore-data" href="/datos.html">Explorar datos <i data-icon="upRight"></i></a>
+        <button id="clear" hidden>Quitar filtro <i data-icon="x"></i></button>
+      </div>
+      <small class="snapshot">Valores en pesos colombianos. Tectra agrupa los contratos según su objeto.</small>
+    </section>
+
+    <dialog id="records" aria-labelledby="records-title">
+      <div class="records-heading"><h2 id="records-title">Contratos</h2><button aria-label="Cerrar contratos"><i data-icon="x"></i></button></div>
+      <div class="record-list"></div>
+    </dialog>
+
+    <section class="method container" id="como-funciona" aria-labelledby="method-title">
+      <div>
+        <div class="kicker">Cómo funciona</div>
+        <h2 id="method-title">¿Qué puedes verificar?</h2>
+      </div>
+      <div class="questions">
+        <details name="checks">
+          <summary>¿Quién recibió el contrato?<i data-icon="plus"></i></summary>
+          <p>Elige un punto en el mapa para ver qué entidad hizo la compra, qué proveedor contrató y por cuánto. Abre el expediente en SECOP II para comprobarlo en la fuente.</p>
+        </details>
+        <details name="checks">
+          <summary>¿Queda presupuesto para esta compra?<i data-icon="plus"></i></summary>
+          <p>En la simulación de control previo, cada asignación descuenta el saldo de su rubro. Si cambia un aporte, Tectra recalcula el tope y bloquea las asignaciones que lo superarían. Los topes iniciales son de prueba.</p>
+        </details>
+        <details name="checks">
+          <summary>¿Cuánto se ha pagado?<i data-icon="plus"></i></summary>
+          <p>Compara el valor contratado con las facturas aprobadas y los pagos reportados. Si un pago aún no aparece en el registro público, queda pendiente de verificación.</p>
+        </details>
+        <details name="checks">
+          <summary>¿La factura ya se registró?<i data-icon="plus"></i></summary>
+          <p>Contrasta una factura con el registro público. Tectra busca coincidencias por código único o por número dentro del contrato y señala diferencias de valor. Cada alerta requiere revisión antes de sacar conclusiones.</p>
+        </details>
+        <details name="checks">
+          <summary>¿Qué significa una alerta?<i data-icon="plus"></i></summary>
+          <p>Una alerta señala un dato que merece revisión. Por ejemplo, una fecha de terminación anterior a la firma puede deberse a un error de registro. Consulta el expediente antes de concluir que hubo una irregularidad.</p>
+        </details>
+        <a class="pill" href="/visor.html?evidencia">Comprueba una alerta <i data-icon="go"></i></a>
+      </div>
+    </section>
+    <section class="sources container" id="fuentes" aria-labelledby="sources-title">
+      <div>
+        <h2 id="sources-title">Datos abiertos.<br>Cuentas claras.</h2>
+        <p id="scope">El piloto usa una selección de contratos y pagos de SECOP II para Manizales. Las cifras corresponden a los expedientes incluidos.</p>
+        <a class="link" href="/visor.html?fuentes">Comprueba las fuentes <i data-icon="upRight"></i></a>
+      </div>
+      <div class="links">
+        <a href="https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h" target="_blank" rel="noopener">SECOP II · Contratos electrónicos<i data-icon="upRight"></i></a>
+        <a href="https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Plan-de-pagos/uymx-8p3j" target="_blank" rel="noopener">SECOP II · Plan de pagos<i data-icon="upRight"></i></a>
+        <p>Colombia Compra Eficiente · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+        <p>Las escenas de la portada son ilustraciones generadas con IA. No documentan obras específicas. El modelo 3D usa ubicaciones aproximadas y alturas estimadas.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="container"><a class="brand" href="#inicio"><img src="/tectra.svg" alt=""><img src="/tectra-nombre.svg" alt="Tectra"></a><a class="next" href="#inicio">Volver arriba <span class="circle"><i data-icon="up"></i></span></a></footer>
+  <script type="module" src="./landing.js"></script>
+</body>
+</html>

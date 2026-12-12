@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/tectra.svg">
+  <link rel="stylesheet" href="./signals.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <title>Datos abiertos del gasto · Tectra</title>
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <p id="loading" role="status">Comprobando las cifras de SECOP II…</p>
+    <section id="explorer" hidden>
+        <div class="titleline">
+          <div><h1 id="headline">¿Quién contrató y para qué?</h1><p id="scope"></p></div>
+          <a class="quiet" href="#fuentes" id="source">Ver fuentes</a>
+          <div id="workspace-actions" hidden>
+            <label class="entity-choice"><span id="current-org"></span><select id="org-filter" aria-label="Entidad"></select></label>
+            <button class="solid" id="attach" data-office=""></button>
+          </div>
+        </div>
+        <div id="stages" aria-label="Etapa del gasto en pesos colombianos" role="group"></div>
+        <div class="network" id="network">
+          <div class="orgs" id="orgs"></div>
+          <svg id="chart" aria-hidden="true"></svg>
+          <div id="purposes"></div>
+        </div>
+        <div id="selection" aria-live="polite"></div>
+        <div class="tools" id="data-tools">
+          <div role="group" id="views" aria-label="Tipo de registros"></div>
+          <label class="query"><span id="lens"></span><input id="search" type="search" aria-label="Buscar registros" autocomplete="off" placeholder="Contrato, factura o proveedor"></label>
+          <button id="export" class="quiet" title="Descargar selección en CSV" aria-label="Descargar selección en CSV"></button>
+        </div>
+        <div id="list"></div>
+        <footer id="fuentes">
+          <p>El piloto cubre una selección de Manizales. Tectra clasifica los contratos por necesidad. Los valores de las tres etapas corresponden a los mismos contratos y se consultan por separado.</p>
+          <a href="https://www.datos.gov.co/d/jbjy-vk9h" target="_blank" rel="noopener">Contratos SECOP II</a>
+          <a href="https://www.datos.gov.co/d/uymx-8p3j" target="_blank" rel="noopener">Plan de pagos</a>
+          <a href="/data/manifiesto.json" target="_blank" rel="noopener">Criterios del corte</a>
+          <a href="/entidades/fuentes.json" target="_blank" rel="noopener">Logos institucionales</a>
+        </footer>
+      </section>
+      <dialog id="detail" aria-labelledby="detail-title"></dialog>
+  </main>
+  <script type="module" src="./datos.js"></script>
+</body>
+</html>
