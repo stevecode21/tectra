@@ -15,6 +15,7 @@
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
     "@tesseract.js-data/spa": "^1.0.0",
+    "@vercel/functions": "^4.0.0",
     "lucide": "^1.91.0",
     "pdfjs-dist": "^5.4.624",
     "tesseract.js": "^7.0.0",

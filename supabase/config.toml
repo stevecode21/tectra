@@ -1,6 +1,6 @@
 project_id = "tectra"
 
 [functions.tectra]
-# El navegador envía la sesión de Supabase Auth en una cookie HttpOnly.
-# La función comprueba la sesión y la entidad antes de acceder a registros.
-verify_jwt = false
+# Vercel presenta el JWT público de cliente al gateway. La función verifica
+# la sesión privada y la entidad del funcionario en cada consulta.
+verify_jwt = true
