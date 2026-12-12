@@ -2,11 +2,13 @@ import {loadLedger,icon,$,pairs} from './workspace.js'
 import {agency,mark,safe,shortDate,pesos} from './entities.js'
 import {assess,checkAttachment,types,cleanFields,canLink} from './contrast.js'
 import {normalize} from './ledger.js'
-import {officeShell,localOffice} from './shell.js'
+import {officeShell} from './shell.js'
 import {reviewTone} from './signals.js'
 import './office.css'
 
 const params=new URLSearchParams(location.search)
+const localOffice=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const storage=localOffice?'este equipo':'la bandeja privada de Supabase'
 const embedded=window.parent!==window&&params.get('panel')==='1'
 const office=$('office')
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('tectra-session'):null
@@ -32,7 +34,7 @@ const status=r=>r.reviewed?r.issues.length?'Revisado con alertas':'Revisado':r.i
 async function api(path,body,method=body?'POST':'GET'){
   const res=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',
     ...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
-  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('La bandeja requiere el servidor local de Tectra. Abre la versión con servidor e inténtalo de nuevo.')
+  if(!res.headers.get('content-type')?.includes('application/json'))throw Error('La bandeja no está disponible. Inténtalo de nuevo en unos minutos.')
   const value=await res.json()
   if(!res.ok){
     if(res.status===401&&path!=='session')login('La sesión terminó. Vuelve a ingresar.')
@@ -143,7 +145,7 @@ function examples(){
   const demo=items.find(f=>f.copies>1)||items[0]
   if(!demo)return ''
   const photo=items.some(f=>f.number==='CCFE5691'&&f.contract==='CO1.PCCNTR.9900826'&&f.amount===83408290)
-  return '<details class="samples"><summary>Usar un extracto de SECOP II</summary><div class="examples">'+(photo?button('photo','Leer imagen de ejemplo con IA',null,'sample'):'')+
+  return '<details class="samples"><summary>Usar un extracto de SECOP II</summary><div class="examples">'+(photo?button('photo','Leer imagen de ejemplo con OCR',null,'sample'):'')+
     button('sample:'+demo.contract+'~'+demo.seq,demo.copies>1?'Probar registro repetido de SECOP II':'Probar con un cobro de SECOP II',null,'sample')+'</div></details>'
 }
 function include(r,k){
@@ -201,7 +203,7 @@ function viewDraft(){
        <p>${safe(parent.fields.number||parent.files[0].name)} · ${pesos(parent.fields.amount)}</p>
        ${issues.length?issues.map(errorText).join(''):'<p class="notice">Los datos leídos son compatibles. Comprueba la validez del soporte.</p>'}`:comparison(result)}
       <div class="actions">${blocked?result.privateId&&!parent?button('open:'+result.privateId,'Abrir expediente existente','ArrowRight','solid'):'':button('save',cta,'Check','solid')}${button('cancel','Descartar','X')}</div>
-      <p class="privacy">Guardar un soporte no autoriza un pago.</p>
+      <p class="privacy">${blocked?'':'Solo al confirmar se guarda el original en '+storage+'. '}Guardar un soporte no autoriza un pago.</p>
     </section></div>`)
   if($('pick'))$('pick').onchange=e=>{draft.selected=e.target.value;viewDraft()}
 }
@@ -246,7 +248,7 @@ async function read(file,kind,sample=false){
     const {readIntake}=await import('./intake-reader.js')
     const result=await readIntake(file,progress)
     if(job!==id)return
-    if(!['JSON','XML UBL'].includes(result.method)){
+    if(localOffice&&!['JSON','XML UBL'].includes(result.method)){
       progress('Identificando campos con el modelo local…')
       const text=result.text.length>6000?result.text.slice(0,3400)+'\n[…]\n'+result.text.slice(-2500):result.text
       const {fields}=await api('extract',{text})
@@ -399,18 +401,4 @@ async function verify(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)verify()})
 setInterval(()=>{if(user)verify()},60000)
-if(localOffice){
-  api('session').then(({user})=>enter(user)).catch(error=>login(error.message))
-}else{
-  $('loading').hidden=true
-  officeShell(null,null)
-  office.innerHTML=`<div class="local-info">
-    <span class="visibility">${icon('LockKeyhole')} Acceso de funcionarios</span>
-    <h1>La bandeja privada funciona en local</h1>
-    <p>Para revisar facturas, adjuntar soportes o importar un plan de cupos, abre Tectra en el equipo de tu entidad. Los documentos se guardan en ese equipo.</p>
-    <div class="actions">
-      <a class="solid" href="/datos.html">Consultar datos públicos ${icon('ArrowRight')}</a>
-      <a class="quiet" href="https://github.com/stevecode21/tectra#bandeja-de-funcionarios" target="_blank" rel="noopener">Configuración local ${icon('ArrowUpRight')}</a>
-    </div>
-  </div>`
-}
+api('session').then(({user})=>enter(user)).catch(error=>login(error.message))

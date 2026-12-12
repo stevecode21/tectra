@@ -109,7 +109,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:380px;ov
   .embedded #drop{padding:24px 14px}
 }
 
-
 .inbox-title>div{display:flex;gap:10px;align-items:center}
 @media(max-width:760px){
   .inbox-title>div:has(.solid) .quiet{font-size:0;gap:0;padding-inline:11px}
@@ -118,7 +117,3 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:380px;ov
 @media(max-width:380px){
   .inbox-title{gap:8px;flex-wrap:wrap}
 }
-
-.local-info{margin:12vh auto;max-width:550px}
-.local-info h1{margin:16px 0}
-.local-info p{font-size:16px;line-height:1.55}

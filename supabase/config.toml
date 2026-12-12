@@ -1,0 +1,6 @@
+project_id = "tectra"
+
+[functions.tectra]
+# El navegador envía la sesión de Supabase Auth en una cookie HttpOnly.
+# La función comprueba la sesión y la entidad antes de acceder a registros.
+verify_jwt = false

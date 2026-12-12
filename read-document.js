@@ -1,69 +1,11 @@
-// Se procesa el archivo en el navegador. Ningún documento sale del equipo.
+import {id, unique, dateISO, pesos, checkCurrency, requireInvoice, invoiceFields} from './document-fields.js'
+
 const MAX_BYTES = 10 * 1024 * 1024
-const scalar = v => typeof v === 'string' ? v.trim() : typeof v === 'number' && Number.isFinite(v) ? String(v) : ''
-const id = v => {
-  const s = scalar(v)
-  return s && s.length <= 150 && !/[\r\n<>]/.test(s) ? s : null
-}
-const unique = values => {
-  const choices = new Set(values.filter(v => v != null && v !== ''))
-  return choices.size === 1 ? [...choices][0] : null
-}
-
-function dateISO(value) {
-  let s = scalar(value)
-  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) s = s.slice(0, 10)
-  s = s.replace(/^(\d{2})[/-](\d{2})[/-](\d{4})$/, '$3-$2-$1')
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null
-  const date = new Date(s + 'T00:00:00Z')
-  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === s ? s : null
-}
-
-// XML usa punto decimal sin agrupadores. Los PDF colombianos suelen usar 1.200,00.
-function pesos(value, xml = false) {
-  let s = scalar(value)
-  if (!xml) {
-    s = s.replace(/^(?:COP\s*)?\$?\s*/i,'').replace(/\s*(?:COP|PESOS(?:\s+M\/?CTE\.?)?)$/i,'')
-    if (/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(s)) s = s.replaceAll('.','')
-    else if (/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(s)) s = s.replaceAll(',','')
-    s = s.replace(',', '.')
-  }
-  if (!/^\d+(?:\.\d{1,2}0*)?$/.test(s)) return null
-  const n = Number(s)
-  return n <= Number.MAX_SAFE_INTEGER && (Number.isInteger(n) || n < Number.MAX_SAFE_INTEGER / 100) ? n : null
-}
-
-function checkCurrency(values) {
-  for (const v of values) {
-    if (scalar(v) && scalar(v).toUpperCase() !== 'COP') throw Error('La factura debe estar expresada en pesos colombianos.')
-  }
-}
-
-function requireInvoice(data) {
-  if (!data.number && !data.cufe && !data.contract && data.amount == null) {
-    throw Error('No se identificaron datos de factura. Prueba el XML UBL, un JSON o un PDF con texto seleccionable.')
-  }
-  return data
-}
 
 function fromJSON(text) {
   let doc
   try { doc = JSON.parse(text.replace(/^\uFEFF/, '')) } catch { throw Error('Revisa el formato de la factura JSON.') }
-  if (Array.isArray(doc) && doc.length===1 && doc[0]?.id_del_contrato) doc=doc[0]
-  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw Error('Se requiere una sola factura en formato JSON.')
-  const docs = [doc,doc.invoice,doc.factura].filter(o => o && typeof o === 'object' && !Array.isArray(o))
-  const values = keys => docs.flatMap(o => keys.map(k => o[k]))
-  checkCurrency(values(['currency','currencyID','moneda','DocumentCurrencyCode']))
-  return requireInvoice({
-    number: unique(values(['number','invoice','invoiceNumber','invoice_number','factura','numero','numeroFactura','numero_factura','numero_de_factura','ID']).map(id)),
-    cufe: unique(values(['cufe','CUFE','uuid','UUID']).map(id)),
-    amount: unique([...values(['amount','monto','total','totalAPagar','valorFactura','valor_factura','valor_total','valor_a_pagar','PayableAmount']),
-      ...docs.map(o=>o.LegalMonetaryTotal?.PayableAmount)].map(v=>pesos(v))),
-    contract: unique([...values(['contract','contrato','contractId','contract_id','id_contrato','id_del_contrato','numeroContrato','numero_contrato']),
-      ...docs.map(o=>o.ContractDocumentReference?.ID)].map(id)),
-    date: unique(values(['date','fecha','fechaEmision','fecha_emision','fecha_de_emision','issued','issueDate','IssueDate']).map(dateISO)),
-    format: 'JSON',
-  })
+  return invoiceFields(doc)
 }
 
 function fromUBL(text, wrapped = false) {

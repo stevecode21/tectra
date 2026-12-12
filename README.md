@@ -1,8 +1,8 @@
 # Tectra · Gasto de la emergencia en Manizales
 
-Visor local de gasto para el [reto del PNUD y SIGOB](https://hack.usecroma.com/retos/gasto-de-la-emergencia/md). La [guía de recorrido](Tectra.md) muestra cómo ir desde una intervención o un pago hasta el registro público.
+[Tectra](https://tectra-mu.vercel.app) permite seguir el gasto de la emergencia en Manizales para el [reto del PNUD y SIGOB](https://hack.usecroma.com/retos/gasto-de-la-emergencia/md). El [mapa 3D](https://tectra-mu.vercel.app/visor.html) y los [datos de SECOP II](https://tectra-mu.vercel.app/datos.html) son públicos. La [guía de recorrido](Tectra.md) muestra cómo ir desde una intervención o un pago hasta el registro público.
 
-## Ejecución
+## Ejecución local
 
 Usar Node.js 22.19 o posterior. Solo el mapa 3D necesita WebGL 2. Las bibliotecas, los modelos de OCR y los datos del visor se sirven en local. No hacen falta claves de API para el recorrido.
 
@@ -21,7 +21,7 @@ En el visor, arrastrar para desplazarse. La rueda y el gesto de pinza cambian el
 
 ### Publicación en Vercel
 
-El despliegue web compila con `npm run build` y publica `dist`. Incluye la portada, el visor 3D, la exploración de datos, las alertas y el simulador. El sitio público no solicita credenciales ni almacena documentos. La [bandeja de funcionarios](#bandeja-de-funcionarios) se ejecuta con el servidor local de este repositorio.
+Vercel compila con `npm run build`, publica `dist` y dirige las solicitudes de `/api/*` a la función `tectra` de Supabase. La [guía de implementación](SUPABASE.md) describe la configuración de la bandeja privada.
 
 ## Gasto público de Manizales
 
@@ -35,17 +35,19 @@ La consulta del 12 de diciembre de 2026 usa dos tablas de Colombia Compra Eficie
 
 ### Actualizar el corte
 
-Con conexión a internet y curl, ejecutar `npm run datos` y después `npm test`. El período de firma está fijado en [scripts/secop.mjs](scripts/secop.mjs). El script descarga candidatos y conserva las exclusiones justificadas. Revisar la selección, los objetos nuevos y las ubicaciones al cambiar el período. [consultar-pagos.mjs](scripts/consultar-pagos.mjs) busca los mismos contratos y [publicar-corte.mjs](scripts/publicar-corte.mjs) comprueba la conciliación antes de publicar los tres JSON locales. Las consultas posteriores pueden devolver correcciones. En el navegador se lee el corte local sin consultar servicios externos en segundo plano.
+Con conexión a internet y curl, ejecutar `npm run datos` y después `npm test`. El período de firma está fijado en [scripts/secop.mjs](scripts/secop.mjs). El script descarga candidatos y conserva las exclusiones justificadas. Revisar la selección, los objetos nuevos y las ubicaciones al cambiar el período. [consultar-pagos.mjs](scripts/consultar-pagos.mjs) busca los mismos contratos y [publicar-corte.mjs](scripts/publicar-corte.mjs) comprueba la conciliación antes de publicar los tres JSON locales. Las consultas posteriores pueden devolver correcciones. El navegador lee el corte publicado sin consultar SECOP II en tiempo real.
 
 ### Bandeja de funcionarios
 
-[Funcionarios](http://127.0.0.1:5173/funcionarios.html) requiere el servidor de Node que se inicia con `npm run dev` o `npm run preview`. Servir solo los archivos de `dist` permite consultar los visores pero deja fuera la API privada. El servidor del piloto acepta direcciones locales. Usar el mismo origen y puerto durante toda la sesión.
+En la [bandeja web](https://tectra-mu.vercel.app/funcionarios.html), Supabase Auth verifica la identidad y la sesión usa una cookie `HttpOnly`. La función consulta `tectra_members` para determinar la entidad del usuario. Los expedientes se guardan en tablas privadas de PostgreSQL y los originales en un contenedor privado de Supabase Storage.
+
+La [bandeja local](http://127.0.0.1:5173/funcionarios.html) usa el servidor de Node de `npm run dev` o `npm run preview` y guarda los expedientes en SQLite. En un Mac compatible puede usar [Foundation Models de Apple](LECTURA.md) para completar la lectura. Usar el mismo origen y puerto durante la sesión. Las cuentas y los documentos de ambas versiones se mantienen separados.
 
 Al [entrar desde el mapa](http://127.0.0.1:5173/funcionarios.html?volver=mapa), el panel presenta los cobros y las alertas de la entidad. El mapa de inicio muestra intervenciones de toda la ciudad. El enlace **contratos con ubicación** filtra las intervenciones de la entidad. Cada marcador identifica al contratante cuando hay una sola entidad para el sitio.
 
 En [Datos](http://127.0.0.1:5173/datos.html), la sesión abre los cobros enviados por proveedores de la entidad o los contratos cuando no hay cobros. El selector permite consultar otras entidades. La columna **Documentos** permite abrir una revisión privada o adjuntar un soporte. Al cerrar el panel se mantiene la selección y el CSV conserva exclusivamente columnas públicas. El rótulo **Ensayo** distingue el simulador de control previo de los expedientes de la entidad.
 
-Cada cuenta corresponde a una entidad. La administración se hace desde la terminal en el equipo del operador. Sustituir el correo de ejemplo por el que se vaya a habilitar. La clave aleatoria solo se imprime al crear o rotar la cuenta. Las entidades disponibles son `municipio`, `infi` y `dtsc`.
+Cada cuenta corresponde a una entidad. Para administrar las cuentas web, ver la [guía de Supabase](SUPABASE.md). Los siguientes comandos administran únicamente las cuentas locales. Sustituir el correo de ejemplo por el que se vaya a habilitar. La clave aleatoria solo se imprime al crear o rotar la cuenta. Las entidades disponibles son `municipio`, `infi` y `dtsc`.
 
 ```sh
 node server/usuarios.mjs usuario@ejemplo.invalid infi
@@ -53,15 +55,15 @@ node server/usuarios.mjs usuario@ejemplo.invalid --rotar
 node server/usuarios.mjs usuario@ejemplo.invalid --revocar
 ```
 
-Los usuarios de una misma entidad comparten expedientes de revisión. La API vuelve a verificar su entidad al leer, adjuntar, descargar y cerrar. Cada archivo se guarda en SQLite con su huella SHA-256 e historial de revisión. Las sesiones caducan a las ocho horas, al reiniciar el proceso o al rotar o revocar el acceso. El directorio por defecto es `~/.tectra`, fuera del código y del sitio. Se puede fijar otro directorio privado fuera del proyecto con `TECTRA_DIR` en el servidor y la terminal de administración.
+Los usuarios de una misma entidad comparten expedientes de revisión. La API vuelve a verificar su entidad al leer, adjuntar, descargar y cerrar. En la versión local, cada archivo se guarda en SQLite con su huella SHA-256 e historial de revisión. Las sesiones locales caducan a las ocho horas, al reiniciar el proceso o al rotar o revocar el acceso. El directorio por defecto es `~/.tectra`, fuera del código y del sitio. Se puede fijar otro directorio privado fuera del proyecto con `TECTRA_DIR` en el servidor y la terminal de administración.
 
-1. Subir una factura o escoger un soporte. Ver [lectura local de documentos](LECTURA.md). El servidor analiza el texto sin persistirlo durante la previsualización. Solo «Guardar» conserva el original y los campos propuestos.
+1. Seleccionar una factura o un soporte y revisar la [lectura de documentos](LECTURA.md). Solo al confirmar se guardan el original y los campos propuestos en la bandeja privada.
 2. Revisar la referencia, el número y CUFE, las fechas, el importe, el proveedor y los registros existentes. Ante una coincidencia pública el funcionario puede conservar el hallazgo sin contabilizar otra factura. Si un archivo o una factura ya figura en la bandeja, se ofrece abrir el original.
 3. Desde el expediente, adjuntar la constancia de entrega y el soporte del proveedor. Las diferencias con la referencia, importe o receptor requieren revisión. La lectura no autentica al firmante. El cierre con alertas conserva la señal pendiente. No se autoriza ningún pago.
 
-El saldo orientativo se calcula al incorporar el expediente. Descuenta de lo contratado lo facturado en el corte más los cobros privados nuevos sin alertas de la entidad. Las cifras públicas nunca incluyen la bandeja. Al cambiar el corte hay que reiniciar el servidor y conciliar los expedientes privados antes de usar el nuevo saldo. Los saldos privados no son topes presupuestales oficiales.
+El saldo orientativo se calcula al incorporar el expediente. Descuenta de lo contratado lo facturado en el corte más los cobros privados nuevos sin alertas de la entidad. Las cifras públicas nunca incluyen la bandeja. Al cambiar el corte, actualizar tanto el visor como la API y conciliar los expedientes privados antes de usar el nuevo saldo. Los saldos privados no son topes presupuestales oficiales.
 
-**Límite del piloto.** Probar con documentos públicos o desidentificados. El archivo SQLite y los originales se conservan localmente sin cifrado adicional de aplicación. La identidad es local y los campos leídos requieren comprobación humana. Antes de abrir el servicio a terceros hacen falta una política institucional de acceso y conservación, cifrado, controles de archivos y auditoría duradera. La cuenta y su clave no se incluyen en el repositorio.
+**Límite del piloto.** Probar con documentos públicos o desidentificados. En la versión local, SQLite conserva los originales sin cifrado adicional de aplicación. Los campos leídos requieren comprobación humana. Antes de abrir el servicio a terceros hacen falta una política institucional de acceso, cifrado y conservación, controles de archivos y auditoría duradera. Las credenciales quedan fuera del repositorio.
 
 Para consultar cupos, importar un [plan CSV con fuentes](PLAN.md). El visor calcula disponibilidad y excesos en cada versión del plan. Sin aportes y topes documentados no estima el saldo. No hay validación registral del proveedor, verificación con la DIAN, órdenes de gasto, bloqueo transaccional, conexión directa con SIIF ni predicción sísmica.
 

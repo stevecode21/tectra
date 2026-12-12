@@ -1,7 +1,7 @@
 import {createPreflight,stepPreflight} from './preflight.js'
 import {evidence,ingest} from './typesafe.js'
 import {evidenceView,trialView,comparisonFigure,trialFigure} from './decision-view.js'
-import {startShell,setActive,openOffice,localOffice} from './shell.js'
+import {startShell,setActive,openOffice,currentUser} from './shell.js'
 import {loadLedger} from './workspace.js'
 import {views,esc,btn,icon,arrow,link,sources,siteView,planView} from './controls.js'
 import {planTemplate,parsePlan} from './plan.js'
@@ -149,13 +149,9 @@ window.addEventListener('pagehide',clearPlan)
 setInterval(()=>{if(planOwner)authorizedPlan(false)},60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&planOwner)authorizedPlan(false)})
 async function authorizedPlan(redirect=true){
-  if(!localOffice){
-    if(redirect)location.assign('/funcionarios.html?volver=cupos')
-    return false
-  }
-  const result=await fetch('/api/session',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)
-  if(result?.user&&(!planOwner||planOwner===result.user.email)){
-    planOwner=result.user.email
+  const user=await currentUser()
+  if(user&&(!planOwner||planOwner===user.email)){
+    planOwner=user.email
     return true
   }
   clearPlan()

@@ -8,8 +8,6 @@ import {workload} from './workload.js'
 import './shell.css'
 
 const glyph=i=>createElement(i,{attrs:{'aria-hidden':'true'}}).outerHTML
-// El middleware privado solo se sirve en loopback, incluso en vite preview.
-export const localOffice=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 const header=document.getElementById('header')
 const mobile=matchMedia('(max-width:760px)')
 const narrow=matchMedia('(max-width:1100px)')
@@ -147,10 +145,10 @@ export function officeShell(ledger,account,rows=[]){
   draw(ledger)
 }
 
-async function currentUser(){
-  if(!localOffice)return null
+export async function currentUser(){
   try{
-    const response=await fetch('/api/session',{cache:'no-store'})
+    // El visor público debe abrir aunque el servicio privado esté caído.
+    const response=await fetch('/api/session',{cache:'no-store',signal:AbortSignal.timeout(5000)})
     if(response.ok)return (await response.json()).user||null
   }catch{}
   return null

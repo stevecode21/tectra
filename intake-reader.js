@@ -1,33 +1,11 @@
 // Este lector procesa los documentos en la pestaña. La bandeja gestiona
 // por separado su análisis adicional y el archivo de los soportes.
 import {readDocument, parseInvoiceText} from './read-document.js'
+import {compact, single, cleanNit, optionalInvoice, intakeFields} from './document-fields.js'
 
 const MAX_BYTES = 10 * 1024 ** 2
 const MAX_PAGES = 12
 const MAX_TEXT = 200_000
-const compact = obj => Object.fromEntries(Object.entries(obj).filter(([,v])=>v != null && v !== ''))
-const single = values => {
-  const set = new Set(values.filter(v=>typeof v==='string'||typeof v==='number')
-    .map(v=>String(v).trim()).filter(s=>s && s.length<=200 && !/[\r\n<>]/.test(s)))
-  return set.size===1 ? [...set][0] : undefined
-}
-
-function cleanNit(value) {
-  const digits=value?.replace(/[. ]/g,'')
-  return digits && /^\d{7,12}(?:-\d)?$/.test(digits) ? digits : undefined
-}
-
-function optionalInvoice(read) {
-  // Un acta puede identificar a quien recibe sin tener importe o factura.
-  // Conservamos los demás errores, en particular los de moneda y formato.
-  try {
-    const {format,...fields}=read()
-    return compact(fields)
-  } catch (e) {
-    if (!e.message.startsWith('No se identificaron datos de factura')) throw e
-    return {}
-  }
-}
 
 export function extractFields(text) {
   if (typeof text!=='string' || text.length>MAX_TEXT) throw Error('Prueba un documento más corto.')
@@ -55,30 +33,10 @@ export function extractFields(text) {
   })
 }
 
-async function fromJSON(text) {
+function fromJSON(text) {
   let data
   try { data=JSON.parse(text.replace(/^\uFEFF/,'')) } catch { throw Error('Revisa el formato del documento JSON.') }
-  if (Array.isArray(data) && data.length===1) data=data[0]
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Se necesita un documento JSON a la vez.')
-  if (data.acta && typeof data.acta==='object' && !Array.isArray(data.acta)) {
-    if (data.invoice || data.factura || Object.keys(data).length!==1) throw Error('Se necesita un documento JSON a la vez.')
-    data=data.acta
-  }
-  const records = [data,data.factura,data.invoice].filter(x=>x && typeof x==='object' && !Array.isArray(x))
-  const read = (...keys)=>single(records.flatMap(x=>keys.map(k=>x[k])))
-  // Reutiliza las comprobaciones de importes, moneda e identificadores del visor.
-  const file = new File([JSON.stringify(data)],'documento.json')
-  let invoice
-  try { invoice=await readDocument(file) } catch(e) {
-    if (!e.message.startsWith('No se identificaron datos de factura')) throw e
-  }
-  const {format,...fields}=invoice??{}
-  return compact({...fields,
-    vendor:read('vendor','proveedor','proveedor_adjudicado','contratista','emisor','razon_social','razonSocial'),
-    nit:cleanNit(read('nit','nitProveedor','nit_proveedor','NIT')),
-    entity:read('entity','entidad','nombre_entidad','entidad_contratante','comprador'),
-    receiver:read('receiver','recibe','quien_recibe','receptor','recibido_por','recibidoPor')
-  })
+  return intakeFields(data)
 }
 
 async function fromUBL(file) {
@@ -207,7 +165,7 @@ export async function readIntake(file,onProgress=()=>{}) {
   const ext=file.name.split('.').at(-1).toLowerCase()
   onProgress('Identificando el documento…')
   if (ext==='xml' || ext==='json') {
-    const fields=ext==='xml' ? await fromUBL(file) : await fromJSON(await file.text())
+    const fields=ext==='xml' ? await fromUBL(file) : fromJSON(await file.text())
     // El extracto evita incluir el XML firmado o datos personales innecesarios.
     return {fields,text:JSON.stringify(fields,null,2),method:ext==='xml'?'XML UBL':'JSON'}
   }
